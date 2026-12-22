@@ -15,7 +15,7 @@
 
     2)  Copy and paste the following into your Maya Script Editor
         from mechRig_toolkit.builds import Cambot_rig
-        reload(Cambot_rig)
+        imp.reload(Cambot_rig)
         Cambot_rig.build.run()
 
     * Note:  I have not included the skin weights files that need to reside in the "data" directory of your Maya
@@ -29,15 +29,16 @@ LOG = logging.getLogger(__name__)
 LOG.setLevel(logging.INFO)
 
 from maya import cmds
+import imp
 
-from mechRig_toolkit.utils import utility as util
-reload(util)
+from mechRig_toolkit_3.utils import utility as util
+imp.reload(util)
 
 import legs
-reload(legs)
+imp.reload(legs)
 
 import deform
-reload(deform)
+imp.reload(deform)
 
 
 ASSET = 'Cambot'

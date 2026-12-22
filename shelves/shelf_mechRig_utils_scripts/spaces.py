@@ -203,7 +203,7 @@ def create(spaceNode, spaceSwitch=None, parent=None, mode='parent', master_node=
     '''
 
     if verbose == True:
-        print('creating space node for %s' %spaceNode)
+        print(('creating space node for %s' %spaceNode))
 
     if not spaceSwitch:
         spaceSwitch = spaceNode
@@ -255,7 +255,7 @@ def create(spaceNode, spaceSwitch=None, parent=None, mode='parent', master_node=
 
     else:
 
-        print 'spaces.create: '+spaceNode +'already exists. Use spaces.add'
+        print('spaces.create: '+spaceNode +'already exists. Use spaces.add')
         return None
 
 def matchPose(src, dst, poseType='pose'):
@@ -289,7 +289,7 @@ def getNodes(spaceNode):
     '''
 
     if not cmds.objExists(spaceNode):
-        print 'spaces.getNodes: '+spaceNode+' does not exist, please create use spaces.create'
+        print('spaces.getNodes: '+spaceNode+' does not exist, please create use spaces.create')
         return None
 
     if cmds.objExists(spaceNode+'.spaceGrp') and cmds.objExists(spaceNode+'.spaceSwitch') and cmds.objExists(spaceNode+'.spaceConstraint'):
@@ -301,7 +301,7 @@ def getNodes(spaceNode):
 
     else:
 
-        print 'spaces.getNodes: no space attrs exist on '+spaceNode+', please create use spaces.create'
+        print('spaces.getNodes: no space attrs exist on '+spaceNode+', please create use spaces.create')
         return None
 
 def getSpaceNode(ctrl):
@@ -366,7 +366,7 @@ def add(spaceNode, target, name=None, mode='parent'):
     # Check current spaces
     curSpaces = cmds.attributeQuery(SPACEATTR, node=spaceSwitch, listEnum=True)[0].split(':')
     if space in curSpaces or target in curSpaces:
-        print 'spaces.add: "'+spaceSwitch+'" already has a "'+space+'" space, skipping...'
+        print('spaces.add: "'+spaceSwitch+'" already has a "'+space+'" space, skipping...')
         return None
 
     # Add enum space
@@ -401,20 +401,20 @@ def remove(spaceNode, space):
 
     # If space is string, get the int
     spaceInt = space
-    if isinstance(space, basestring):
+    if isinstance(space, str):
         enumNames = cmds.attributeQuery(SPACEATTR, node=spaceSwitch, listEnum=True)[0]
         enumNameList = enumNames.split(':')
         if space in enumNameList:
             spaceInt = enumNameList.index(space)
     if not isinstance(space, int):
-        print 'spaces.remove: "'+space+'" does not appear to belong to "'+spaceNode+'", skipping...'
+        print('spaces.remove: "'+space+'" does not appear to belong to "'+spaceNode+'", skipping...')
         return
 
     # Get currently set space and current space names
     curSpace = cmds.getAttr(spaceSwitch+'.'+SPACEATTR)
     curSpaces = cmds.attributeQuery(SPACEATTR, node=spaceSwitch, listEnum=True)[0].split(':')
     if spaceInt >= len(curSpaces) :
-        print 'spaces.remove: "'+space+'" does not have a space at this index '+str(spaceInt)
+        print('spaces.remove: "'+space+'" does not have a space at this index '+str(spaceInt))
         return
     newSpaces = [curSpaces[i] for i in range(len(curSpaces)) if i!=space]
 
@@ -445,7 +445,7 @@ def remove(spaceNode, space):
 
 def snapAndKey(ctrl, space, key=True, keyPrevious=True):
 
-    if isinstance(space, basestring):
+    if isinstance(space, str):
         space = attribute.getEnumIndex(ctrl+'.'+SPACEATTR, space)
 
     spaceNode = getSpaceNode(ctrl)
@@ -489,7 +489,7 @@ def snapAndKey(ctrl, space, key=True, keyPrevious=True):
     oldSpace = cmds.attributeQuery(SPACEATTR, node=spaceSwitch, listEnum=True)[0].split(':')[curSpace]
     newSpace = cmds.attributeQuery(SPACEATTR, node=spaceSwitch, listEnum=True)[0].split(':')[space]
     msg += oldSpace+' -> '+newSpace
-    print msg
+    print(msg)
 
 
 def lockAndHide(attrPath, node=None):
@@ -642,7 +642,7 @@ def getAttrRelatives(attrPath):
                 attrPathList.append(nodeName+'.'+attr)
     else:
 
-        print('attribute.getAttrPaths: '+attrPath+' does NOT exist, skipping...')
+        print(('attribute.getAttrPaths: '+attrPath+' does NOT exist, skipping...'))
 
     return attrPathList
 

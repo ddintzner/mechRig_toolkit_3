@@ -1,2 +1,4 @@
 import build
-reload(build)
+import imp
+
+imp.reload(build)

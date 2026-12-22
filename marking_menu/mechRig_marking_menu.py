@@ -7,7 +7,8 @@ http://bindpose.com/custom-marking-menu-maya-python/
 
 
 from mechRig_toolkit.marking_menu import mechRig_marking_menu
-reload(mechRig_marking_menu)
+import imp
+imp.reload(mechRig_marking_menu)
 mechRig_marking_menu.markingMenu()
 
 
@@ -21,7 +22,7 @@ import pymel.core as pm
 import pymel.api as api
 
 
-MENU_NAME = "MechRig_markingMenu"
+MENU_NAME = "MechRig3_markingMenu"
 
 
 class markingMenu():
@@ -199,7 +200,7 @@ def rebuildMarkingMenu(*args):
     '''This function assumes that this file has been imported in the userSetup.py
     and all it does is reload the module and initialize the markingMenu class which
     rebuilds our marking menu'''
-    cmds.evalDeferred("""from mechRig_toolkit.marking_menu import mechRig_marking_menu;reload(mechRig_marking_menu);mechRig_marking_menu.markingMenu()""")
+    cmds.evalDeferred("""from mechRig_toolkit_3.marking_menu import mechRig_marking_menu; import imp; imp.reload(mechRig_marking_menu);mechRig_marking_menu.markingMenu()""")
     LOG.info('Mech Rig Marking Menu reloaded successfully!')
 
 markingMenu()

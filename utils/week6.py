@@ -106,6 +106,8 @@ def create_pole_vector(pv_ctl, ik_handle):
     return pv_pos_off
 
 
+
+
 def create_category_ui():
     """User prompted to enter category attr name to add to selected"""
     selection = cmds.ls(selection=True)
@@ -193,10 +195,16 @@ def add_transforms(transform_list, search='_ctl', add_transforms=['_grp', '_off'
         add_transforms: list of suffixes for each transform to create
                         (more can be added as needed)
     """
+
     for tfm in transform_list:
         if cmds.nodeType(tfm) == 'transform':
             created_tfms = list()
             for i in range(0, len(add_transforms)):
+
+                #search for the last instance of '_'
+
+                search = tfm[tfm.rfind('_'): len(tfm)]
+
                 add_tfm = cmds.duplicate(tfm, po=True, name=tfm.replace(search, add_transforms[i]))[0]
                 created_tfms.append(add_tfm)
                 if i:

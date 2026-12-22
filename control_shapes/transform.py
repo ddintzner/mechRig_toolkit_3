@@ -3,9 +3,10 @@ LOG = logging.getLogger(__name__)
 
 import functools
 import os
+import imp
 
-import core
-reload(core)
+from mechRig_toolkit_3.control_shapes import core
+imp.reload(core)
 
 from maya import cmds
 import pymel.core as pm

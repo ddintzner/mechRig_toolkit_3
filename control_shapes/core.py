@@ -12,15 +12,18 @@ LOG.setLevel(logging.DEBUG)
 import os
 import re
 import subprocess
+import imp
 
 from maya import cmds
 
-# Local import
-import functions
-reload(functions)
 
-import utils
-reload(utils)
+# Local import
+from  mechRig_toolkit_3.control_shapes import functions 
+imp.reload(functions)
+
+
+from  mechRig_toolkit_3.control_shapes import utils
+imp.reload(utils)
 
 CURRENT_DIRECTORY = os.path.dirname(__file__)
 SHAPE_LIBRARY_PATH = os.path.abspath('{}\\shapes'.format(CURRENT_DIRECTORY))
@@ -96,7 +99,7 @@ def load_from_lib(shape=None):
 def save_to_lib(crv=None, shapeName=None):
     '''Saves the shape data to a shape file in the SHAPE_LIBRARY_PATH directory'''
     crvShape = get_shape(crv=crv)
-    path = os.path.join(SHAPE_LIBRARY_PATH, re.sub("\s", "", shapeName) + ".json")
+    path = os.path.join(SHAPE_LIBRARY_PATH, re.sub(r"\s", "", shapeName) + ".json")
     for shapeDict in crvShape:
         shapeDict.pop("color", None)
     utils.save_data(path, crvShape)

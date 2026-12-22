@@ -103,7 +103,7 @@ def attach(source, target):
             return
 
         target_list = cmds.parentConstraint(par_con, q=True, tl=True)
-        print target_list
+        print(target_list)
 
         # reset all targets
         for i in range(len(target_list)):
@@ -122,7 +122,7 @@ def attach(source, target):
         target_id = cmds.parentConstraint(par_con, q=True, tl=True).index(target)
         cmds.setAttr('%s.w%d' % (par_con, target_id), 1.0)
         cmds.setKeyframe('%s.w%d' % (par_con, target_id), ott='step')
-        print target_id
+        print(target_id)
 
         # snap the position of the snap control on the previous position and set the keys of the snap control
         set_world_location(space_offset[0], space_offset_location)

@@ -10,15 +10,16 @@ LOG = logging.getLogger(__name__)
 LOG.setLevel(logging.INFO)
 
 from maya import cmds
+import imp
 
 from mechRig_toolkit.utils import utility as util
-reload(util)
+imp.reload(util)
 
 from mechRig_toolkit.utils import joints as jnt
-reload(jnt)
+imp.reload(jnt)
 
-from mechRig_toolkit.utils import ik
-reload(ik)
+from mechRig_toolkit.utils import ikmaya
+imp.reload(ikmaya)
 
 # NODE NAMING VARIABLES
 MASTER_OFFSET = 'cn_masterOffset_ctl'
@@ -83,7 +84,7 @@ def rig_legs():
             cmds.hide('{}_shoulder{}_ikj'.format(side, dir))
 
             # Add leg softIK
-            ik.add_softIK('{}_leg{}Upper_ikh'.format(side, dir), '{}_leg{}SoftIK_loc'.format(side, dir), '{}_leg{}'.format(side, dir))
+            ikmaya.add_softIK('{}_leg{}Upper_ikh'.format(side, dir), '{}_leg{}SoftIK_loc'.format(side, dir), '{}_leg{}'.format(side, dir))
             cmds.setAttr('{}_leg{}SoftIK_loc.softIk'.format(side, dir), 10)
 
             LOG.info('Successfully rigged leg:  {}'.format('{}_leg{}'.format(side, dir)))
@@ -142,7 +143,7 @@ def leg_setup(base_name, leg_joints, foot_control, side='lf', foot_pivots=[0.5, 
     leg_ik = cmds.ikHandle(startJoint=leg_joints[1].replace('_jnt', '_ikj'), ee=leg_joints[3].replace('_jnt', '_ikj'),
                            name='{}Upper_ikh'.format(base_name), solver='ikRPsolver')
     leg_pv = cmds.spaceLocator(name='{}UpperPV_ctl'.format(base_name))[0]
-    ik.create_pole_vector(leg_pv, leg_ik[0])
+    ikmaya.create_pole_vector(leg_pv, leg_ik[0])
 
     # Create Shin IK and Pole Vector
     shin_ik = cmds.ikHandle(startJoint=leg_joints[3].replace('_jnt', '_ikj'), ee=leg_joints[4].replace('_jnt', '_ikj'),

@@ -230,6 +230,9 @@ def create_locator_snap():
 
 def snap_object():
     """Snaps first selected objects to last selected object"""
+
+    LOG.info('RUN snap_object')
+
     selection = cmds.ls(selection=True)
     if len(selection) >= 2:
         pos = cmds.xform(selection[-1], q=True, ws=True, t=True)

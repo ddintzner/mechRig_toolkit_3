@@ -9,6 +9,7 @@ https://bindpose.com/creating-maya-control-shape-manager/
 """
 
 import logging
+import imp
 LOG = logging.getLogger(__name__)
 
 import functools
@@ -16,8 +17,9 @@ import os
 
 from maya import cmds
 
-import core
-reload(core)
+
+from mechRig_toolkit_3.control_shapes import core
+imp.reload(core)
 
 
 def get_available_control_shapes():

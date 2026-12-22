@@ -5,8 +5,10 @@ logging.basicConfig()
 LOG = logging.getLogger(__name__)
 LOG.setLevel(logging.INFO)
 
-from mechRig_toolkit.utils import skin
-reload(skin)
+from mechRig_toolkit_3.utils import skin
+import imp
+
+imp.reload(skin)
 
 from maya import cmds
 

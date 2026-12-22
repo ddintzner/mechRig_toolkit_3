@@ -3,7 +3,7 @@
     Adds a "Control Shapes Tool" button to the currently active shelf.
 
     import control_shapes.shelf
-    reload(control_shapes.shelf)
+    imp.reload(control_shapes.shelf)
     control_shapes.shelf.load()
 
 
@@ -15,20 +15,20 @@ LOG = logging.getLogger(__name__)
 LOG.setLevel(logging.DEBUG)
 
 import os
-
+import imp
 from maya import cmds, mel
 
 from control_shapes import functions as ctl_func
-reload(ctl_func)
+imp.reload(ctl_func)
 
 from control_shapes import core as ctl_core
-reload(ctl_core)
+imp.reload(ctl_core)
 
 from control_shapes import color as ctl_color
-reload(ctl_color)
+imp.reload(ctl_color)
 
 from control_shapes import transform as ctl_trans
-reload(ctl_trans)
+imp.reload(ctl_trans)
 
 
 #SHELF_NAME = "Custom"
